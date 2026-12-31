@@ -1,0 +1,8 @@
+{
+  "name": "19 Number Platform \u2014 Our Love Story",
+  "short_name": "19 Number Platform",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#270d20",
+  "theme_color": "#270d20"
+}

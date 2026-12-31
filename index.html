@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#270d20">
+<title>19 Number Platform — Our Love Story</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--wine:#270d20;--plum:#51203e;--rose:#a94b68;--gold:#f4c98e;--paper:#fff0dc;--ink:#321326}
+*{box-sizing:border-box}body{margin:0;background:#170914;color:#fff2e8;font-family:Georgia,serif}
+button{font:inherit;cursor:pointer}.shell{max-width:760px;min-height:100vh;margin:auto;padding:18px;background:radial-gradient(ellipse at top,#69304c 0,#2b1025 48%,#170914 100%)}
+.cover{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.cover:before,.cover:after{content:"♥";position:absolute;color:#e9a4b4;opacity:.13;font-size:130px;animation:float 7s ease-in-out infinite}.cover:before{top:8%;left:4%}.cover:after{right:4%;bottom:8%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-22px) rotate(15deg)}}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+.cover h1{font-size:clamp(44px,10vw,76px);line-height:1.03;color:var(--gold);text-shadow:3px 4px #7b2c4b;margin:20px 0}
+.cover .sub{font-style:italic;font-size:19px;color:#f7dce2}.heart{font-size:54px;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.btn{border:1px solid #f0b9b8;background:linear-gradient(135deg,#b64e70,#792c51);color:white;border-radius:30px;padding:12px 19px;box-shadow:0 4px 0 #40152e}
+.reader{display:none}.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;font:11px Arial,sans-serif;letter-spacing:.08em;color:#efbdc9;margin:8px 2px 12px}
+.track{height:5px;background:#704057;border-radius:9px;overflow:hidden}.track>i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.comic{margin:20px auto 0;position:relative;background:var(--paper);padding:8px;border:3px solid var(--gold);box-shadow:7px 8px 0 #0d0610;transform:rotate(-.25deg)}
+.comic:after{content:"";position:absolute;inset:8px;pointer-events:none;background-image:radial-gradient(#3b1830 .65px,transparent .8px);background-size:5px 5px;opacity:.16;mix-blend-mode:multiply}
+.comic img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#1c101c;filter:contrast(1.12) saturate(1.17) sepia(.07)}
+.stamp{position:absolute;z-index:2;top:18px;left:17px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);padding:7px 10px;font:bold 11px Arial,sans-serif;transform:rotate(-4deg)}
+.caption{margin:20px 2px 0;background:var(--paper);color:var(--ink);border:3px solid #b77b78;padding:18px;box-shadow:5px 5px 0 #120812;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.caption .chapter{font:10px Arial,sans-serif;letter-spacing:.2em;color:#9a4762;text-transform:uppercase}
+.caption h2{font-size:clamp(23px,6vw,34px);margin:9px 0 12px}.caption p{font-size:16px;line-height:1.75;margin:0}
+.bubble{display:inline-block;margin-top:15px;padding:10px 14px;border:2px solid #4b203b;border-radius:18px;background:#fff;color:#39182c;font-style:italic;box-shadow:2px 3px #bb8580}
+.controls{display:flex;justify-content:space-between;gap:12px;margin:20px 0}.controls button:disabled{opacity:.35;cursor:not-allowed}
+.sound{margin:26px 0 10px;padding:15px;border:1px solid #986078;border-radius:14px;background:#35172b;text-align:center}.sound p{margin:6px 0;color:#f1c9d1;font-size:13px}
+.end{text-align:center;padding:20px 0;color:#e8b7c6;font-size:12px;line-height:1.7}
+.hidden{display:none!important}
+@media(max-width:480px){.shell{padding:12px}.caption{padding:15px}.caption p{font-size:15px}.comic img{max-height:58vh}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="cover" id="cover">
+ <div class="heart">♥</div><div class="eyebrow">A special anniversary edition</div>
+ <h1>19 Number<br>Platform</h1><div class="sub">Our Love Story</div>
+ <p>Two hearts. Countless memories.<br>A journey of faith, patience and love.</p>
+ <p style="color:var(--gold)">For my Butu ♥</p>
+ <button class="btn" id="openBook">Open our story</button>
+ <p class="eyebrow" style="margin-top:28px">Turn the pages. Relive the journey.</p>
+</section>
+<section class="reader" id="reader">
+ <div class="toolbar"><span>19 NUMBER PLATFORM ♥</span><span id="counter">PAGE 1 / 60</span></div>
+ <div class="track"><i id="progress"></i></div>
+ <div class="comic"><span class="stamp" id="stamp">MEMORY 01</span><img id="photo" alt="A photograph from our story"></div>
+ <article class="caption" id="caption"><div class="chapter" id="chapter"></div><h2 id="title"></h2><p id="text"></p><div class="bubble" id="bubble"></div></article>
+ <div class="controls"><button class="btn" id="back">← Previous</button><button class="btn" id="forward">Next page →</button></div>
+ <section class="sound"><div class="eyebrow">An original melody for us</div><p>Soft romantic instrumental · tap to play</p><button class="btn" id="music">▶ Play music</button><p id="musicState">Music starts when you choose.</p></section>
+ <div class="end">Made with love · 19 Number Platform<br>Our story is still being written. ∞</div>
+</section>
+</main>
+<script>
+let pages=[],index=0,ctx=null,playing=false,timer=null,note=0;
+const $=id=>document.getElementById(id);
+async function init(){
+ try{const r=await fetch('story.json');pages=await r.json();$('openBook').addEventListener('click',()=>{$('cover').classList.add('hidden');$('reader').style.display='block';render(0);window.scrollTo(0,0)});}
+ catch(e){$('openBook').textContent='Could not load story.json';}
+}
+function render(n){
+ index=Math.max(0,Math.min(pages.length-1,n));const p=pages[index];
+ $('photo').src=p.image;$('photo').alt=p.title;
+ $('stamp').textContent='MEMORY '+String(index+1).padStart(2,'0');
+ $('counter').textContent=`PAGE ${index+1} / ${pages.length}`;
+ $('progress').style.width=((index+1)/pages.length*100)+'%';
+ $('chapter').textContent=p.chapter;$('title').textContent=p.title;
+ $('text').textContent=p.text;$('bubble').textContent='“'+p.bubble+'”';
+ $('back').disabled=index===0;$('forward').textContent=index===pages.length-1?'Read again ↻':'Next page →';
+ $('caption').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420});
+}
+$('back').onclick=()=>{render(index-1);window.scrollTo({top:0,behavior:'smooth'})};
+$('forward').onclick=()=>{render(index===pages.length-1?0:index+1);window.scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if($('reader').style.display==='block'){if(e.key==='ArrowRight')$('forward').click();if(e.key==='ArrowLeft')$('back').click()}});
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25,440,392,329.63,293.66];
+function playNote(){if(!ctx||!playing)return;const t=ctx.currentTime,f=melody[note++%melody.length];[f,f*1.5].forEach((hz,j)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(j?.008:.022,t);g.gain.exponentialRampToValueAtTime(.001,t+1.15);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.2)})}
+$('music').onclick=async()=>{if(playing){playing=false;clearInterval(timer);$('music').textContent='▶ Play music';$('musicState').textContent='Music paused.';return}try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();playing=true;playNote();timer=setInterval(playNote,850);$('music').textContent='Ⅱ Pause music';$('musicState').textContent='Playing an original romantic melody.'}catch(e){$('musicState').textContent='Audio is unavailable in this browser.'}};
+init();
+</script>
+</body></html>
